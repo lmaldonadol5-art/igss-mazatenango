@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bolsa de Empleo | IGSS Mazatenango</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f7fa; margin: 0; }
+        .container { max-width: 900px; margin: 40px auto; background: #fff; padding: 32px; border-radius: 10px; box-shadow: 0 2px 12px #0002; }
+        h1 { color: #2a4d84; text-align: center; }
+        .job-listing { border-bottom: 1px solid #eee; padding: 18px 0; }
+        .job-listing:last-child { border-bottom: none; }
+        .job-title { font-size: 1.2em; color: #0a357e; margin: 0; }
+        .job-desc { margin: 8px 0 14px 0; color: #444; }
+        .apply-btn { background: #1a8d48; color: #fff; padding: 8px 20px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; text-decoration: none; }
+        .apply-btn:hover { background: #17693a; }
+        .section-title { margin-top: 40px; color: #2a4d84; font-size: 1.1em; }
+        form { margin-top: 18px; }
+        label { display: block; margin-bottom: 6px; font-weight: 500; }
+        input, textarea { width: 100%; padding: 8px; margin-bottom: 14px; border: 1px solid #bbb; border-radius: 4px; }
+        input[type="file"] { margin-bottom: 18px; }
+        .send-btn { background: #0a357e; color: #fff; padding: 10px 24px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+        .send-btn:hover { background: #2a4d84; }
+        @media (max-width: 600px) {
+            .container { padding: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bolsa de Empleo - IGSS Mazatenango</h1>
+        <p style="text-align: center;">Publica tus vacantes y permite que los candidatos apliquen en línea.</p>
+
+        <div class="section-title">Vacantes disponibles</div>
+
+        <div class="job-listing">
+            <div class="job-title">Auxiliar de Enfermería</div>
+            <div class="job-desc">
+                Apoya en el cuidado de pacientes y labores administrativas básicas dentro del área de enfermería.
+            </div>
+            <button class="apply-btn" onclick="mostrarFormulario('Auxiliar de Enfermería')">Aplicar</button>
+        </div>
+
+        <div class="job-listing">
+            <div class="job-title">Médico General</div>
+            <div class="job-desc">
+                Responsable de la atención médica primaria y seguimiento de pacientes.
+            </div>
+            <button class="apply-btn" onclick="mostrarFormulario('Médico General')">Aplicar</button>
+        </div>
+
+        <div class="job-listing">
+            <div class="job-title">Recepcionista</div>
+            <div class="job-desc">
+                Atención al público, gestión de citas y apoyo administrativo en recepción.
+            </div>
+            <button class="apply-btn" onclick="mostrarFormulario('Recepcionista')">Aplicar</button>
+        </div>
+
+        <div class="section-title">Formulario de aplicación</div>
+        <form id="formulario-aplicacion" style="display:none;" enctype="multipart/form-data" onsubmit="enviarFormulario(event)">
+            <label for="vacante">Vacante</label>
+            <input type="text" id="vacante" name="vacante" readonly required>
+
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" required>
+
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" required>
+
+            <label for="mensaje">Mensaje (opcional)</label>
+            <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+
+            <label for="cv">Adjuntar CV (PDF, máximo 2MB)</label>
+            <input type="file" id="cv" name="cv" accept=".pdf">
+
+            <button class="send-btn" type="submit">Enviar aplicación</button>
+        </form>
+        <div id="respuesta" style="display:none; margin-top:15px; color:green; font-weight:bold;"></div>
+    </div>
+    <script>
+        function mostrarFormulario(vacante) {
+            document.getElementById('formulario-aplicacion').style.display = 'block';
+            document.getElementById('vacante').value = vacante;
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+
+        function enviarFormulario(e) {
+            e.preventDefault();
+            // Aquí debes integrar tu backend, Google Forms, Formspree o EmailJS, etc.
+            document.getElementById('respuesta').style.display = 'block';
+            document.getElementById('respuesta').innerText = '¡Gracias! Tu aplicación ha sido enviada.';
+            document.getElementById('formulario-aplicacion').reset();
+            setTimeout(() => {
+                document.getElementById('respuesta').style.display = 'none';
+                document.getElementById('formulario-aplicacion').style.display = 'none';
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
